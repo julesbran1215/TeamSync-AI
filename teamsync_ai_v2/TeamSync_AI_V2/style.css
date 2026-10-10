@@ -1,0 +1,249 @@
+
+/* ==========================================
+   TEAMSYNC AI — PREMIUM PORTFOLIO THEME
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1e;
+    --bg-secondary: #101a32;
+    --card: rgba(22, 33, 61, 0.78);
+    --border: rgba(156, 180, 255, 0.16);
+    --text: #f4f7ff;
+    --muted: #a8b6d5;
+    --blue: #5b9cff;
+    --purple: #a777ff;
+    --cyan: #65e4ff;
+    --gradient: linear-gradient(
+        120deg,
+        #4f8cff,
+        #8d63f8,
+        #d278ed
+    );
+}
+
+/* GLOBAL BACKGROUND */
+
+html,
+body,
+[class*="stApp"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background:
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(78, 100, 225, 0.22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 20%,
+            rgba(154, 79, 235, 0.17),
+            transparent 40%
+        ),
+        var(--bg);
+    color: var(--text);
+}
+
+/* MAIN CONTENT */
+
+.block-container {
+    max-width: 1300px;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+}
+
+/* HEADINGS */
+
+h1, h2, h3, h4 {
+    color: var(--text) !important;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.15;
+}
+
+h2 {
+    font-weight: 750 !important;
+}
+
+p, label {
+    color: var(--muted);
+}
+
+/* SIDEBAR */
+
+section[data-testid="stSidebar"] {
+    background: rgba(11, 18, 37, 0.96);
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: var(--text) !important;
+}
+
+/* BUTTONS */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: var(--gradient);
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 700;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 30px rgba(104, 90, 245, 0.35);
+    color: white !important;
+}
+
+.stButton > button:focus-visible,
+.stFormSubmitButton > button:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* FORMS AND INPUTS */
+
+div[data-testid="stForm"] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+div[data-baseweb="input"],
+div[data-baseweb="select"],
+div[data-baseweb="textarea"] {
+    border-radius: 12px;
+}
+
+input,
+textarea {
+    color: var(--text) !important;
+}
+
+/* CARDS AND CONTAINERS */
+
+div[data-testid="stVerticalBlockBorderWrapper"] > div {
+    border-radius: 18px;
+}
+
+div[data-testid="stMetric"] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.2rem;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+/* TABS */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--muted);
+    border-radius: 10px 10px 0 0;
+    padding: 0.75rem 1rem;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--cyan) !important;
+    background: rgba(91,156,255,0.10);
+}
+
+/* ALERTS */
+
+div[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+/* DATAFRAMES */
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* EXPANDERS */
+
+div[data-testid="stExpander"] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* LINKS */
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--purple);
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--border);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    h1 {
+        font-size: 2.2rem !important;
+    }
+
+    div[data-testid="stForm"] {
+        padding: 1rem;
+    }
+
+    .stButton > button {
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
